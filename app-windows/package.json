@@ -1,0 +1,1 @@
+{"name":"area-membros-dark-app","version":"1.0.0","main":"main.js","scripts":{"dist":"electron-builder --win portable"},"devDependencies":{"electron":"^33.0.0","electron-builder":"^25.0.0"},"build":{"appId":"br.canaldark.area","productName":"Area Membros Dark","files":["main.js"],"win":{"target":"portable","artifactName":"AreaMembrosDark.exe"}}}
