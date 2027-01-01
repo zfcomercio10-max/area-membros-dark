@@ -1,0 +1,28 @@
+name: App Windows
+on:
+  workflow_dispatch:
+  push:
+    paths: ['app-windows/**','.github/workflows/windows.yml']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - name: Instalar e gerar executavel
+        working-directory: app-windows
+        run: |
+          npm install
+          npm run dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AreaMembrosDark-Windows
+          path: app-windows/dist/AreaMembrosDark.exe
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: app-windows-v1
+          name: Area de Membros Dark - Windows
+          files: app-windows/dist/AreaMembrosDark.exe
