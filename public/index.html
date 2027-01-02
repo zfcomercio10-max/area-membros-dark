@@ -7,6 +7,140 @@
 <style>.acoes-aula{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}.acoes-aula button{border:0;border-radius:999px;padding:13px 24px;font-weight:800;cursor:pointer;color:#fff;background:rgba(76,29,149,.65);border:1px solid #a78bfa}.acoes-aula button.visto{background:linear-gradient(90deg,#16a34a,#22c55e);border-color:#86efac}.acoes-aula .proxima{background:linear-gradient(90deg,#8b5cf6,#ec4899);border:0}.aviso-suporte{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:linear-gradient(135deg,rgba(76,29,149,.75),rgba(23,11,51,.9));border:1px solid #a78bfa;border-radius:20px;padding:20px 22px;text-align:left}.aviso-suporte h3{margin:0 0 6px;font-size:19px}.aviso-suporte p{margin:0;color:#d8ccff}.btn-whats{background:#22c55e;color:#fff;font-weight:900;padding:14px 24px;border-radius:999px;box-shadow:0 0 24px rgba(34,197,94,.55);white-space:nowrap}.aula-item .check{margin-left:auto;color:#4ade80;font-weight:900}</style><script>const playerEl=document.getElementById('player');const bloco=document.createElement('div');bloco.innerHTML='<div class="acoes-aula"><button id="btn-visto" onclick="marcarVisto()">✓ Marcar como visto</button><button class="proxima" onclick="proximaAula()">Próxima aula →</button><span id="progresso" style="align-self:center;color:#cdbcf5"></span></div><div class="aviso-suporte"><div><h3>🎧 Aluno, precisa de ajuda?</h3><p>Nosso suporte atende todos os dias das <b>08h às 20h</b>. Entre no grupo oficial e fale com a equipe DARK.</p></div><a class="btn-whats" href="https://chat.whatsapp.com/GNmq9ECuCF18s3Dss6Etd0" target="_blank" rel="noopener">💬 Grupo de Suporte WhatsApp DARK</a></div>';playerEl.parentNode.appendChild(bloco);function vistos(){try{return JSON.parse(localStorage.getItem('dark-vistos')||'{}')}catch(e){return{}}}function chave(){return moduloAtual[0]+'|'+aulaAtual}function atualizarVisto(){const v=vistos();const btn=document.getElementById('btn-visto');const feito=!!v[chave()];btn.textContent=feito?'✓ Visto':'✓ Marcar como visto';btn.classList.toggle('visto',feito);let total=0;document.querySelectorAll('.aula-item').forEach((el,j)=>{const ok=!!v[moduloAtual[0]+'|'+j];if(ok)total++;let c=el.querySelector('.check');if(ok&&!c){c=document.createElement('span');c.className='check';c.textContent='✓';el.appendChild(c)}if(!ok&&c)c.remove()});document.getElementById('progresso').textContent=total+' de '+moduloAtual[1]+' aulas vistas neste módulo'}function marcarVisto(){const v=vistos();if(v[chave()])delete v[chave()];else v[chave()]=1;localStorage.setItem('dark-vistos',JSON.stringify(v));atualizarVisto()}function proximaAula(){const v=vistos();v[chave()]=1;localStorage.setItem('dark-vistos',JSON.stringify(v));if(aulaAtual<moduloAtual[1]-1){selecionarAula(aulaAtual+1)}else{const idx=modulos.indexOf(moduloAtual);if(idx<modulos.length-1){abrirModulo(idx+1)}else{atualizarVisto();document.getElementById('player-titulo').textContent='🎉 Você concluiu todos os módulos!';document.getElementById('player-sub').textContent='Parabéns, aluno! Qualquer dúvida, chame o suporte das 08h às 20h.'}}window.scrollTo({top:0,behavior:'smooth'})}const _selecionarAula=selecionarAula;selecionarAula=function(i){_selecionarAula(i);atualizarVisto()};</script>
 <script>document.querySelectorAll('.btn-whats').forEach(a=>a.href='https://chat.whatsapp.com/KsqIMlLJ7Jg2qGPhk9JZpA');</script></script>
 <style>.acoes-aula{gap:8px;margin:12px 0}.acoes-aula button{padding:8px 16px;font-size:13px;font-weight:700}.aviso-suporte{padding:12px 16px;border-radius:14px;gap:12px}.aviso-suporte h3{font-size:14px;margin-bottom:2px}.aviso-suporte p{font-size:13px}.btn-whats{padding:9px 16px;font-size:13px;font-weight:800;box-shadow:none}#progresso{font-size:13px}</style>
-<script>const menuPrompts=document.querySelector('.menu');const btnPrompts=document.createElement('button');btnPrompts.textContent='⬇ Baixar ferramenta Windows';btnPrompts.onclick=()=>location.href='https://github.com/zfcomercio10-max/area-membros-dark/releases/download/app-windows-v1/AreaMembrosDark.exe';menuPrompts.insertBefore(btnPrompts,menuPrompts.lastElementChild);const cardPrompts=document.querySelectorAll('.card')[3];cardPrompts.href='https://github.com/zfcomercio10-max/area-membros-dark/releases/download/app-windows-v1/AreaMembrosDark.exe';cardPrompts.onclick=null;const h=cardPrompts.querySelector('h3');if(h)h.textContent='Baixar ferramenta Windows';</script>
+
 <script>const cardProdutos=document.querySelectorAll('.card')[10];cardProdutos.href='produtos.html';cardProdutos.onclick=e=>{e.preventDefault();location.href='produtos.html'};</script></script>
 <style>.card{flex-basis:212px;border-radius:20px;padding:18px 14px}.card h3{font-size:19px;margin-bottom:11px}.btn{font-size:12.5px;padding:9px 15px}.ico{font-size:58px;margin-top:38px}@media(max-width:900px){.card{flex-basis:172px}.card h3{font-size:17px}}</style><script>const NOMES={'Boas Vindas':['Boas-vindas','Como funciona','Suporte Premium','Resultados','Minha História'],'Plataformas':['Plataformas de IA','Como funciona a Flow','Como usar a Flow grátis','Configurando a Flow'],'Imagens':['Como criar imagens avançadas','Como aumentar o realismo na Flow','Como criar as imagens no GPT'],'Prompts':['Aplicativo de prompts','+120 Prompts Ultra-realista'],'Vídeos':['Gerando vídeos POV','Como gerar vídeos com fala','Criando vídeos do zero na prática'],'Muse':['Alternativa ao Flow (Muse AI)','Como ganhar créditos no Muse','Como gerar os vídeos no Muse'],'Clone':['Como criar imagens do seu clone','Como criar vídeos do Clone','Clone avançado na flow','Clonando sua voz'],'Agentes':['Como instalar os agentes','Como usar os agentes'],'Crescimento':['Como crescer a conta','Gerando o vídeo viral na prática'],'TikTok Shop':['Tiktok Shop','Tendências Tiktok Shop','Como ativar o Tiktok shop e cadastrar seus dados','Como adicionar produtos a vitrine e adicionar o link aos produtos'],'Produtos':['Produtos campeões','Como usar o grupo','Como modelar o vídeo','Como editar o vídeo'],'Publicidade':['Prestação de serviços','Criando sua marca','Captando clientes'],'Sócio':['R$ 50 mil por mês.','Como funciona','Configurando','Gerando seus links','Criando a influencer','Gerando os conteúdos','Postando e link na bio','Foco e constância'],'Shopee':['Criando sua conta na Shopee','Se cadastrando como afiliado','Escolhendo produtos e gerando links'],'Plano 10K':['O PLANO 10K','A estratégia','Executando o plano'],'Instagram':['Como funciona o Instagram shop'],'Europa':['GANHANDO NA EUROPA']};nomesAulas=function(m){return NOMES[m[0]]||Array.from({length:m[1]},(_,i)=>'Aula '+(i+1))};const srcEuropa='assets/media-generation-cartaz-vertical-original-canal-0-617848a7-5929-492e-96c2-fc4133f0d779.webp';modulos[16][2]=srcEuropa;const cardEuropa=document.querySelectorAll('.card')[16];const icoEuropa=cardEuropa.querySelector('.ico');if(icoEuropa)icoEuropa.remove();const imgEuropa=document.createElement('img');imgEuropa.className='foto';imgEuropa.src=srcEuropa;imgEuropa.alt='Europa';cardEuropa.prepend(imgEuropa);</script>
+<style>
+.download-ferramenta{display:none;margin:14px 0;background:linear-gradient(135deg,rgba(124,58,237,.38),rgba(23,11,51,.94));border:1px solid #c4b5fd;border-radius:20px;padding:20px 22px;text-align:left;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.download-ferramenta .tag{display:inline-block;background:rgba(236,72,153,.9);color:#fff;font-size:11px;font-weight:900;letter-spacing:1px;padding:5px 10px;border-radius:999px;margin-bottom:10px}
+.download-ferramenta h3{margin:0 0 8px;font-size:24px;line-height:1.15}
+.download-ferramenta p{margin:0 0 10px;color:#e9d5ff;line-height:1.5}
+.download-ferramenta ul{margin:0 0 14px;padding-left:20px;color:#d8ccff;line-height:1.55}
+.download-ferramenta .btn-download{display:inline-block;background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff;font-weight:900;padding:13px 22px;border-radius:999px;box-shadow:0 0 24px rgba(236,72,153,.55)}
+.download-ferramenta .smartscreen{margin:12px 0 0;font-size:13px;color:#cdbcf5}
+.download-card p{position:relative;z-index:2;margin:0 0 12px;color:#e9d5ff;font-size:13px;line-height:1.4;text-shadow:0 2px 12px #000}
+</style>
+<script>
+(function(){
+  var EXE='https://github.com/zfcomercio10-max/area-membros-dark/releases/download/app-windows-v1/AreaMembrosDark.exe';
+  // Sem botão de download no topo/header: ele fica na grade e no módulo TikTok Shop.
+  document.querySelectorAll('.menu button').forEach(function(b){if(/baixar/i.test(b.textContent))b.remove()});
+  // Card antigo de Prompts sai da grade; o download entra na seção Marketplaces, ao lado do TikTok Shop.
+  var cards=document.querySelectorAll('.card');
+  if(cards[3])cards[3].style.display='none';
+  var card=document.createElement('a');
+  card.className='card g4 download-card';
+  card.href=EXE;
+  card.innerHTML='<span class="qtd">WINDOWS</span><div class="ico">⬇</div><h3>Ferramenta de Prompts</h3><p>App Windows para abrir a biblioteca, organizar e copiar os prompts sem depender do navegador.</p><span class="btn">Baixar ferramenta →</span>';
+  var tiktokCard=cards[9];
+  if(tiktokCard&&tiktokCard.parentNode)tiktokCard.parentNode.insertBefore(card,tiktokCard.nextSibling);
+  // Bloco completo embaixo do player, antes do suporte, só no módulo TikTok Shop.
+  var suporte=document.querySelector('.aviso-suporte');
+  var bloco=document.createElement('div');
+  bloco.className='download-ferramenta';
+  bloco.id='download-ferramenta';
+  bloco.innerHTML='<span class="tag">FERRAMENTA PARA WINDOWS</span>'
+    +'<h3>⬇ Ferramenta de Prompts — aplicativo Windows</h3>'
+    +'<p>Baixe a ferramenta de prompts da Área de Membros Dark e use direto no seu computador, sem depender do navegador.</p>'
+    +'<ul><li><b>Pra que serve:</b> abrir a biblioteca de prompts, organizar e copiar o prompt pronto para colar no Flow ou no Creator.</li>'
+    +'<li><b>Sistema:</b> Windows (arquivo <b>AreaMembrosDark.exe</b>, não precisa instalar).</li>'
+    +'<li><b>Uso no TikTok Shop:</b> pegue o prompt do produto, gere o vídeo e poste com o link na vitrine.</li></ul>'
+    +'<a class="btn-download" href="'+EXE+'">⬇ Baixar ferramenta Windows</a>'
+    +'<p class="smartscreen">Se o Windows mostrar o aviso do SmartScreen, clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>.</p>';
+  if(suporte&&suporte.parentNode)suporte.parentNode.insertBefore(bloco,suporte);
+  var abrirOriginal=abrirModulo;
+  abrirModulo=function(i){abrirOriginal(i);bloco.style.display=(modulos[i]&&modulos[i][0]==='TikTok Shop')?'block':'none'};
+})();
+</script>
+<style>
+.abaixo-titulo{margin:18px 0 4px;text-align:left}
+.abaixo-titulo h3{margin:0;font-size:22px}
+.abaixo-titulo p{margin:4px 0 0;color:#cdbcf5;font-size:13px}
+.aviso-aula{margin:12px 0;background:rgba(76,29,149,.45);border:1px solid rgba(167,139,250,.6);border-radius:14px;padding:12px 16px;color:#e9d5ff;font-size:13px;line-height:1.5;text-align:left}
+.links-suporte{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.links-suporte a{border:1px solid #a78bfa;color:#fff;font-weight:800;font-size:13px;padding:9px 16px;border-radius:999px}
+.comentarios{margin:14px 0;background:linear-gradient(135deg,rgba(76,29,149,.55),rgba(23,11,51,.92));border:1px solid #7c3aed;border-radius:20px;padding:18px 20px;text-align:left}
+.comentarios .abas{display:flex;gap:8px;margin-bottom:12px}
+.comentarios .aba{border:1px solid #a78bfa;background:transparent;color:#fff;font-weight:800;padding:9px 18px;border-radius:999px;cursor:pointer}
+.comentarios .aba.ativa{background:linear-gradient(90deg,#8b5cf6,#ec4899);border-color:transparent}
+.comentarios textarea{width:100%;min-height:84px;resize:vertical;border-radius:14px;border:1px solid #a78bfa;background:rgba(23,11,51,.75);color:#fff;padding:12px 14px;font-family:inherit;font-size:14px}
+.comentarios .salvar{margin-top:10px;border:0;background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff;font-weight:900;padding:11px 20px;border-radius:999px;cursor:pointer}
+.comentarios .nota-local{color:#cdbcf5;font-size:12.5px;margin:10px 0 0;line-height:1.5}
+.comentarios .lista{margin-top:14px;display:grid;gap:10px}
+.comentarios .item{background:rgba(23,11,51,.65);border:1px solid rgba(167,139,250,.45);border-radius:14px;padding:12px 14px}
+.comentarios .item small{color:#cdbcf5;display:block;margin-bottom:4px}
+.comentarios .item p{margin:0;color:#fff;line-height:1.5;white-space:pre-wrap}
+.comentarios .vazio{color:#cdbcf5;font-size:13px;margin:0}
+</style>
+<script>
+(function(){
+  var WHATS='https://chat.whatsapp.com/KsqIMlLJ7Jg2qGPhk9JZpA';
+  var acoes=document.querySelector('.acoes-aula');
+  var suporte=document.querySelector('.aviso-suporte');
+  if(!acoes||!suporte)return;
+  // Título do módulo/aula logo embaixo do player.
+  var titulo=document.createElement('div');
+  titulo.className='abaixo-titulo';
+  titulo.innerHTML='<h3 id="abaixo-modulo">Módulo</h3><p id="abaixo-aula"></p>';
+  acoes.parentNode.insertBefore(titulo,acoes);
+  // Aviso próprio DARK + links de suporte/grupo no bloco de suporte existente.
+  var aviso=document.createElement('div');
+  aviso.className='aviso-aula';
+  aviso.innerHTML='<b>Aviso:</b> assista às aulas na ordem, marque como visto ao terminar e avance para a próxima. Travou em alguma etapa? O suporte DARK atende todos os dias das <b>08h às 20h</b> pelo grupo oficial de assinantes no WhatsApp.';
+  suporte.parentNode.insertBefore(aviso,suporte.nextSibling);
+  var links=document.createElement('div');
+  links.className='links-suporte';
+  links.innerHTML='<a href="'+WHATS+'" target="_blank" rel="noopener">🎧 Falar com o suporte</a><a href="'+WHATS+'" target="_blank" rel="noopener">💬 Grupo de assinantes</a>';
+  suporte.appendChild(links);
+  // Abas Comentários/Dúvidas — visual e local, sem fingir envio para servidor.
+  var caixa=document.createElement('section');
+  caixa.className='comentarios';
+  caixa.innerHTML='<div class="abas"><button type="button" class="aba ativa" data-tipo="comentario">💬 Comentários</button><button type="button" class="aba" data-tipo="duvida">❓ Dúvidas</button></div>'
+    +'<textarea id="texto-local" placeholder="Escreva seu comentário sobre esta aula..."></textarea>'
+    +'<button type="button" class="salvar" id="salvar-local">Salvar neste navegador</button>'
+    +'<p class="nota-local">Isto fica salvo <b>só neste navegador</b> (não é enviado para servidor). Para tirar dúvida e receber resposta do suporte (08h às 20h), mande no <a href="'+WHATS+'" target="_blank" rel="noopener" style="text-decoration:underline">grupo oficial no WhatsApp</a>.</p>'
+    +'<div class="lista" id="lista-local"></div>';
+  aviso.parentNode.insertBefore(caixa,aviso.nextSibling);
+  var tipoAtual='comentario';
+  function chaveLocal(){return 'dark-local|'+moduloAtual[0]+'|'+aulaAtual+'|'+tipoAtual}
+  function lerLocal(){try{return JSON.parse(localStorage.getItem(chaveLocal())||'[]')}catch(e){return[]}}
+  function mostrarLocal(){
+    var lista=document.getElementById('lista-local');
+    var itens=lerLocal();
+    if(!itens.length){lista.innerHTML='<p class="vazio">Nada salvo aqui ainda nesta aula.</p>';return}
+    lista.innerHTML='';
+    itens.forEach(function(it){
+      var d=document.createElement('div');d.className='item';
+      var sm=document.createElement('small');sm.textContent=(tipoAtual==='duvida'?'Dúvida':'Comentário')+' • salvo neste navegador • '+it.quando;
+      var p=document.createElement('p');p.textContent=it.texto;
+      d.appendChild(sm);d.appendChild(p);lista.appendChild(d);
+    });
+  }
+  caixa.querySelectorAll('.aba').forEach(function(b){
+    b.onclick=function(){
+      tipoAtual=b.getAttribute('data-tipo');
+      caixa.querySelectorAll('.aba').forEach(function(x){x.classList.toggle('ativa',x===b)});
+      document.getElementById('texto-local').placeholder=tipoAtual==='duvida'?'Escreva sua dúvida desta aula... (pra resposta, manda também no grupo do WhatsApp)':'Escreva seu comentário sobre esta aula...';
+      mostrarLocal();
+    };
+  });
+  document.getElementById('salvar-local').onclick=function(){
+    var campo=document.getElementById('texto-local');
+    var texto=campo.value.trim();
+    if(!texto)return;
+    var itens=lerLocal();
+    itens.unshift({texto:texto,quando:new Date().toLocaleString('pt-BR')});
+    localStorage.setItem(chaveLocal(),JSON.stringify(itens));
+    campo.value='';
+    mostrarLocal();
+  };
+  function atualizarTitulo(){
+    document.getElementById('abaixo-modulo').textContent=moduloAtual[0];
+    document.getElementById('abaixo-aula').textContent=nomesAulas(moduloAtual)[aulaAtual]+' • Aula '+(aulaAtual+1)+' de '+moduloAtual[1];
+    mostrarLocal();
+  }
+  var selecionarOriginal=selecionarAula;
+  selecionarAula=function(i){selecionarOriginal(i);atualizarTitulo()};
+  atualizarTitulo();
+})();
+</script>
